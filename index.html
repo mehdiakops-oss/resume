@@ -389,24 +389,21 @@
     padding: 32px 24px;
   }
 
-  .hero-stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+ .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     gap: 20px;
     border-left: none;
     border-top: 1px solid var(--border);
     padding-top: 24px;
     padding-left: 0;
-  }
+}
 
-  .stat {
+.stat {
+    flex: 1 1 calc(50% - 10px);
     text-align: center;
-  }
-
-  .hero-name {
-    font-size: 34px;
-  }
-
+}
 }
   /* ── PRINT ── */
   @media print {
