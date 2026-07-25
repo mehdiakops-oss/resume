@@ -382,33 +382,21 @@
   .print-btn:hover { background: var(--accent); }
 
   /* ── RESPONSIVE ── */
- @media (max-width: 760px) {
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 32px 24px;
-  }
-
-  .hero-stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     gap: 20px;
     border-left: none;
     border-top: 1px solid var(--border);
     padding-top: 24px;
     padding-left: 0;
-  }
-
-  .stat {
-    text-align: center;
-  }
-
-  .hero-name {
-    font-size: 34px;
-  }
-
 }
 
+.stat {
+    flex: 1 1 calc(50% - 10px);
+    text-align: center;
+}
   /* ── PRINT ── */
   @media print {
     body { background: white; font-size: 13px; }
