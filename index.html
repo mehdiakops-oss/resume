@@ -3,582 +3,834 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mehdia Riaz — Senior Content Strategist</title>
+<meta name="description" content="Mehdia Riaz — Knowledge Operations Strategist specializing in Help Center strategy, self-service optimization, information architecture, knowledge analytics, and AI-ready documentation.">
+<title>Mehdia Riaz — Knowledge Operations Strategist</title>
+
 <style>
-  :root {
-    --navy:   #0a2342;
-    --blue:   #1a5fb4;
-    --accent: #2a7fff;
-    --light-blue: #e8f0fe;
-    --text:   #1a2a3a;
-    --muted:  #5a7a9a;
-    --border: #d0dce8;
-    --bg:     #f4f7fb;
-    --white:  #ffffff;
+:root{
+  --navy-950:#020817;
+  --navy-900:#061426;
+  --navy-850:#081a31;
+  --navy-800:#0b2342;
+  --blue-500:#1687ff;
+  --blue-400:#45a3ff;
+  --blue-300:#7cc0ff;
+  --cyan:#5bd7ff;
+  --white:#ffffff;
+  --text:#dce9f7;
+  --muted:#98afc7;
+  --border:rgba(92,161,224,.22);
+  --panel:rgba(7,24,45,.86);
+  --panel-2:rgba(10,35,66,.72);
+  --shadow:0 18px 55px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 90% 5%, rgba(22,135,255,.16), transparent 28%),
+    radial-gradient(circle at 10% 40%, rgba(91,215,255,.07), transparent 24%),
+    linear-gradient(180deg,var(--navy-950),var(--navy-900) 48%,#04101f);
+  color:var(--text);
+  font-family:Inter,"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:15px;
+  line-height:1.65;
+}
+
+a{color:inherit}
+
+.topbar{
+  height:4px;
+  position:fixed;
+  inset:0 0 auto 0;
+  z-index:100;
+  background:linear-gradient(90deg,var(--blue-500),var(--cyan),var(--blue-500));
+  box-shadow:0 0 18px rgba(22,135,255,.65);
+}
+
+.page{
+  width:min(1180px,calc(100% - 32px));
+  margin:0 auto;
+  padding:38px 0 72px;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 285px;
+  gap:34px;
+  align-items:center;
+  padding:44px;
+  margin-bottom:24px;
+  border:1px solid var(--border);
+  border-radius:22px;
+  background:
+    linear-gradient(135deg,rgba(12,39,74,.96),rgba(3,15,30,.98));
+  box-shadow:var(--shadow);
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  width:420px;
+  height:420px;
+  right:-130px;
+  top:-230px;
+  border:1px solid rgba(69,163,255,.18);
+  border-radius:50%;
+  box-shadow:
+    0 0 0 34px rgba(69,163,255,.035),
+    0 0 0 68px rgba(69,163,255,.025),
+    0 0 0 102px rgba(69,163,255,.018);
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--blue-500),transparent 62%);
+}
+
+.hero-left,.hero-stats{position:relative;z-index:1}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+  color:var(--blue-300);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2.4px;
+  text-transform:uppercase;
+}
+
+.eyebrow::before{
+  content:"";
+  width:28px;
+  height:2px;
+  background:var(--blue-500);
+}
+
+.hero-name{
+  color:var(--white);
+  font-size:clamp(44px,7vw,78px);
+  line-height:.95;
+  font-weight:850;
+  letter-spacing:-3px;
+  margin-bottom:16px;
+}
+
+.hero-name span{
+  background:linear-gradient(135deg,var(--blue-300),var(--blue-500));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero-title{
+  max-width:760px;
+  color:#d5e8fa;
+  font-size:clamp(15px,1.8vw,20px);
+  font-weight:650;
+  line-height:1.45;
+  margin-bottom:20px;
+}
+
+.hero-title strong{color:var(--blue-300)}
+
+.hero-promise{
+  max-width:760px;
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:25px;
+}
+
+.contact-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.contact-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:36px;
+  padding:7px 12px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:rgba(14,43,79,.78);
+  color:#e8f4ff;
+  font-size:12.5px;
+  font-weight:600;
+  text-decoration:none;
+  transition:.2s ease;
+}
+
+a.contact-chip:hover{
+  transform:translateY(-2px);
+  border-color:rgba(91,215,255,.65);
+  background:rgba(22,135,255,.18);
+}
+
+.contact-chip svg{
+  width:14px;
+  height:14px;
+  color:var(--blue-400);
+  flex:0 0 auto;
+}
+
+.hero-stats{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+
+.stat{
+  padding:15px 17px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(18,52,92,.88),rgba(6,23,44,.88));
+}
+
+.stat-num{
+  color:var(--white);
+  font-size:27px;
+  font-weight:850;
+  line-height:1.05;
+}
+
+.stat-num span{color:var(--blue-400)}
+
+.stat-lbl{
+  margin-top:4px;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:1.25px;
+  text-transform:uppercase;
+}
+
+/* LAYOUT */
+.main-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 330px;
+  gap:24px;
+  align-items:start;
+}
+
+.card{
+  margin-bottom:24px;
+  padding:32px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:linear-gradient(180deg,var(--panel),rgba(5,18,35,.92));
+  box-shadow:0 10px 36px rgba(0,0,0,.18);
+}
+
+.card:last-child{margin-bottom:0}
+
+.section-label{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:22px;
+  color:var(--blue-300);
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:2.4px;
+  text-transform:uppercase;
+}
+
+.section-label::after{
+  content:"";
+  height:1px;
+  flex:1;
+  background:linear-gradient(90deg,rgba(69,163,255,.72),transparent);
+}
+
+.summary-text{
+  color:#d3e2f1;
+  font-size:15px;
+  line-height:1.78;
+}
+
+.summary-text strong{color:var(--white)}
+
+.highlight-box{
+  margin-top:20px;
+  padding:17px 18px;
+  border-left:3px solid var(--blue-500);
+  border-radius:0 12px 12px 0;
+  background:rgba(22,135,255,.08);
+  color:#cfe8ff;
+  font-weight:600;
+}
+
+/* EXPERIENCE */
+.role{
+  position:relative;
+  margin-bottom:34px;
+  padding-bottom:34px;
+  border-bottom:1px solid var(--border);
+}
+
+.role:last-child{
+  margin-bottom:0;
+  padding-bottom:0;
+  border-bottom:0;
+}
+
+.role-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:5px;
+}
+
+.role-title{
+  color:var(--white);
+  font-size:19px;
+  line-height:1.35;
+  font-weight:800;
+}
+
+.role-date{
+  padding:5px 10px;
+  border:1px solid rgba(69,163,255,.38);
+  border-radius:999px;
+  background:rgba(22,135,255,.10);
+  color:var(--blue-300);
+  font-size:11px;
+  font-weight:750;
+  white-space:nowrap;
+}
+
+.role-company{
+  margin-bottom:14px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+}
+
+.promoted{
+  display:inline-block;
+  margin-left:7px;
+  padding:2px 7px;
+  border-radius:999px;
+  background:rgba(91,215,255,.10);
+  color:var(--cyan);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+}
+
+.role-intro{
+  margin-bottom:15px;
+  padding:13px 15px;
+  border-left:3px solid var(--blue-500);
+  border-radius:0 10px 10px 0;
+  background:rgba(22,135,255,.07);
+  color:#cfe1f3;
+  font-size:13.5px;
+  line-height:1.65;
+}
+
+.role-bullets{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.role-bullets li{
+  position:relative;
+  padding-left:20px;
+  color:#cbd9e8;
+  font-size:13.7px;
+  line-height:1.62;
+}
+
+.role-bullets li::before{
+  content:"";
+  position:absolute;
+  left:1px;
+  top:.67em;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--blue-500);
+  box-shadow:0 0 10px rgba(22,135,255,.65);
+}
+
+/* SIDEBAR */
+.sidebar .card{padding:26px}
+
+.expertise-grid{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.expertise-item{
+  position:relative;
+  padding:9px 0 9px 17px;
+  border-bottom:1px solid var(--border);
+  color:#d5e4f2;
+  font-size:13.2px;
+}
+
+.expertise-item:last-child{border-bottom:0}
+
+.expertise-item::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:17px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--blue-500);
+}
+
+.tool-group{margin-bottom:19px}
+.tool-group:last-child{margin-bottom:0}
+
+.tool-group-name{
+  margin-bottom:8px;
+  color:var(--blue-300);
+  font-size:10.5px;
+  font-weight:850;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+.tool-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.tool-tag{
+  padding:5px 9px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:rgba(255,255,255,.025);
+  color:#cfe0ef;
+  font-size:11.5px;
+}
+
+.cert-item,.edu-item{
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.cert-item:last-child,.edu-item:last-child{border-bottom:0}
+
+.cert-name,.edu-degree{
+  color:var(--white);
+  font-size:13px;
+  font-weight:720;
+  line-height:1.4;
+}
+
+.cert-issuer,.edu-school{
+  margin-top:3px;
+  color:var(--muted);
+  font-size:11.5px;
+}
+
+/* BUTTON */
+.print-btn{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 16px;
+  border:1px solid rgba(91,215,255,.35);
+  border-radius:999px;
+  background:rgba(6,20,38,.92);
+  color:var(--white);
+  box-shadow:0 10px 28px rgba(0,0,0,.32);
+  cursor:pointer;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+  backdrop-filter:blur(12px);
+}
+
+.print-btn:hover{background:rgba(22,135,255,.22)}
+
+.print-btn svg{width:15px;height:15px}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
   }
+  .main-grid{grid-template-columns:1fr}
+}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    font-size: 15px;
-    line-height: 1.6;
+@media (max-width:620px){
+  body{font-size:14px}
+  .page{
+    width:min(100% - 20px,1180px);
+    padding-top:18px;
+    padding-bottom:56px;
   }
-
-  /* ── TOP BAR ── */
-  .topbar {
-    background: var(--navy);
-    height: 4px;
-    width: 100%;
-    position: fixed;
-    top: 0;
-    z-index: 100;
+  .hero{
+    padding:28px 20px 25px;
+    border-radius:16px;
+    gap:24px;
   }
-
-  /* ── LAYOUT ── */
-  .page {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 48px 24px 80px;
+  .eyebrow{
+    font-size:9px;
+    letter-spacing:1.6px;
   }
-
-  /* ── HERO ── */
-  .hero {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-top: 4px solid var(--navy);
-    padding: 48px 52px;
-    margin-bottom: 28px;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 32px;
-    align-items: center;
+  .hero-name{
+    font-size:clamp(42px,14vw,60px);
+    letter-spacing:-2px;
   }
-
-  .hero-name {
-    font-size: 48px;
-    font-weight: 800;
-    color: var(--navy);
-    letter-spacing: -1.5px;
-    line-height: 1;
-    margin-bottom: 10px;
+  .hero-title{
+    font-size:15px;
   }
-
-  .hero-name span { color: var(--accent); }
-
-  .hero-title {
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 24px;
+  .hero-promise{
+    font-size:13px;
   }
-
-  .contact-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+  .contact-row{
+    display:grid;
+    grid-template-columns:1fr;
   }
-
-  .contact-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--light-blue);
-    color: var(--navy);
-    font-size: 13px;
-    font-weight: 500;
-    padding: 6px 14px;
-    border-radius: 2px;
-    text-decoration: none;
-    transition: background 0.15s, color 0.15s;
+  .contact-chip{
+    width:100%;
+    justify-content:flex-start;
+    overflow-wrap:anywhere;
   }
-
-  .contact-chip:hover {
-    background: var(--navy);
-    color: var(--white);
+  .hero-stats{
+    grid-template-columns:1fr 1fr;
+    gap:9px;
   }
-
-  .contact-chip svg {
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
+  .stat{
+    padding:13px;
   }
-
-  /* Stats block (hero right) */
-  .hero-stats {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    border-left: 2px solid var(--border);
-    padding-left: 40px;
+  .stat-num{
+    font-size:22px;
   }
-
-  .stat { text-align: right; }
-
-  .stat-num {
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--navy);
-    line-height: 1;
+  .stat-lbl{
+    font-size:8.5px;
+    letter-spacing:.8px;
   }
-
-  .stat-lbl {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 600;
-    margin-top: 2px;
+  .card,.sidebar .card{
+    padding:23px 18px;
+    border-radius:15px;
   }
-
-  /* ── GRID LAYOUT for main content ── */
-  .main-grid {
-    display: grid;
-    grid-template-columns: 1fr 300px;
-    gap: 24px;
-    align-items: start;
+  .section-label{
+    letter-spacing:1.7px;
+    font-size:10px;
   }
-
-  /* ── CARD ── */
-  .card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    padding: 36px 40px;
-    margin-bottom: 24px;
+  .role-header{
+    display:block;
   }
-
-  .card:last-child { margin-bottom: 0; }
-
-  /* ── SECTION HEADING ── */
-  .section-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--light-blue);
+  .role-title{
+    margin-bottom:8px;
+    font-size:17px;
   }
-
-  /* ── SUMMARY ── */
-  .summary-text {
-    font-size: 15px;
-    color: var(--text);
-    line-height: 1.75;
+  .role-date{
+    display:inline-flex;
+    margin-bottom:8px;
   }
-
-  /* ── EXPERTISE PILLS ── */
-  .expertise-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  .role-company{
+    line-height:1.55;
   }
-
-  .expertise-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13.5px;
-    color: var(--text);
-    padding: 8px 0;
-    border-bottom: 1px solid var(--border);
+  .print-btn{
+    right:12px;
+    bottom:12px;
   }
+}
 
-  .expertise-item:last-child { border-bottom: none; }
+@media (max-width:420px){
+  .hero-stats{grid-template-columns:1fr}
+  .hero-name{font-size:42px}
+  .role-bullets li{font-size:13px}
+}
 
-  .expertise-item::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    background: var(--accent);
-    border-radius: 50%;
-    flex-shrink: 0;
+/* PRINT */
+@media print{
+  :root{
+    --text:#17304b;
+    --muted:#5a7188;
+    --border:#ccd8e4;
+    --panel:#ffffff;
   }
-
-  /* ── EXPERIENCE ── */
-  .role {
-    margin-bottom: 36px;
-    padding-bottom: 36px;
-    border-bottom: 1px solid var(--border);
+  body{
+    background:#fff;
+    color:#17304b;
+    font-size:11px;
   }
-
-  .role:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
+  .topbar,.print-btn{display:none}
+  .page{
+    width:100%;
+    max-width:none;
+    padding:0;
   }
-
-  .role-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 4px;
-    flex-wrap: wrap;
+  .hero{
+    color:#17304b;
+    background:#fff;
+    border:1px solid #b8c8d8;
+    border-radius:0;
+    box-shadow:none;
+    padding:25px 28px;
+    margin-bottom:12px;
   }
-
-  .role-title {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--navy);
+  .hero::before,.hero::after{display:none}
+  .hero-name,.role-title,.cert-name,.edu-degree{color:#0b2342}
+  .hero-title,.hero-promise,.summary-text,.role-bullets li,.role-intro,.role-company,
+  .expertise-item,.tool-tag{color:#334c65}
+  .eyebrow,.section-label,.tool-group-name,.role-date{color:#126ed1}
+  .contact-chip,.stat,.card,.role-intro,.highlight-box{
+    background:#fff;
+    box-shadow:none;
   }
-
-  .role-date {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--white);
-    background: var(--navy);
-    padding: 3px 10px;
-    white-space: nowrap;
-    letter-spacing: 0.5px;
+  .contact-chip,.stat,.card,.tool-tag{
+    border-color:#c8d5e2;
   }
-
-  .role-company {
-    font-size: 13px;
-    color: var(--muted);
-    font-weight: 500;
-    margin-bottom: 14px;
+  .main-grid{
+    grid-template-columns:minmax(0,1fr) 280px;
+    gap:12px;
   }
-
-  .role-company .promoted {
-    background: var(--light-blue);
-    color: var(--accent);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    margin-left: 8px;
+  .card{
+    padding:20px 22px;
+    margin-bottom:12px;
+    border-radius:0;
+    break-inside:avoid;
   }
-
-  .role-intro {
-    font-size: 14px;
-    color: var(--text);
-    line-height: 1.65;
-    margin-bottom: 14px;
-    font-style: italic;
-    border-left: 3px solid var(--accent);
-    padding-left: 14px;
+  .role{
+    margin-bottom:22px;
+    padding-bottom:22px;
   }
-
-  .role-bullets {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .role-bullets li {
-    font-size: 14px;
-    color: var(--text);
-    line-height: 1.6;
-    padding-left: 18px;
-    position: relative;
-  }
-
-  .role-bullets li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-    font-weight: 700;
-  }
-
-  /* ── SIDEBAR CARDS ── */
-  .sidebar .card { padding: 28px 32px; }
-
-  /* Tools */
-  .tool-group { margin-bottom: 20px; }
-  .tool-group:last-child { margin-bottom: 0; }
-
-  .tool-group-name {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--navy);
-    margin-bottom: 8px;
-  }
-
-  .tool-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .tool-tag {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-size: 12px;
-    padding: 4px 10px;
-    border-radius: 2px;
-  }
-
-  /* Certs */
-  .cert-item {
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-  }
-
-  .cert-item:last-child { border-bottom: none; }
-
-  .cert-name {
-    color: var(--navy);
-    font-weight: 600;
-    line-height: 1.4;
-  }
-
-  .cert-issuer {
-    color: var(--muted);
-    font-size: 11.5px;
-    margin-top: 2px;
-  }
-
-  /* Education */
-  .edu-degree {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 4px;
-  }
-
-  .edu-school {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-
-  /* ── PRINT BUTTON ── */
-  .print-btn {
-    position: fixed;
-    bottom: 32px;
-    right: 32px;
-    background: var(--navy);
-    color: var(--white);
-    border: none;
-    padding: 12px 22px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    box-shadow: 0 4px 20px rgba(10,35,66,0.3);
-    transition: background 0.15s;
-    z-index: 50;
-  }
-
-  .print-btn:hover { background: var(--accent); }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 760px) {
-    .hero {
-      grid-template-columns: 1fr;
-      padding: 32px 28px;
-    }
-    .hero-stats {
-      flex-direction: column;
-      border-left: none;
-      border-top: 1px solid var(--border);
-      padding-left: 0;
-      padding-top: 24px;
-    }
-    .stat { text-align: left; }
-    .hero-name { font-size: 36px; }
-    .main-grid { grid-template-columns: 1fr; }
-    .card { padding: 28px 24px; }
-    .print-btn { bottom: 16px; right: 16px; }
-  }
-
-  /* ── PRINT ── */
-  @media print {
-    body { background: white; font-size: 13px; }
-    .topbar, .print-btn { display: none; }
-    .page { padding: 0; max-width: 100%; }
-    .hero { border-top: 3px solid var(--navy); }
-    .card { break-inside: avoid; border: 1px solid #ccc; }
-    .main-grid { grid-template-columns: 1fr 260px; }
-  }
+}
 </style>
 </head>
-<body>
 
+<body>
 <div class="topbar"></div>
 
-<div class="page">
+<main class="page">
 
-  <!-- ── HERO ── -->
-  <div class="hero">
+  <header class="hero">
     <div class="hero-left">
-      <div class="hero-name">Mehdia <span>Riaz</span></div>
-      <div class="hero-title">Senior Content Strategist &nbsp;·&nbsp; Knowledge Operations &nbsp;·&nbsp; Help Center & Self-Service &nbsp;·&nbsp; SEO</div>
+      <div class="eyebrow">Knowledge Operations Strategist · KCS v6 Certified</div>
+      <h1 class="hero-name">Mehdia <span>Riaz</span></h1>
+      <div class="hero-title">
+        Building <strong>knowledge systems that scale</strong> for B2B SaaS
+      </div>
+      <p class="hero-promise">
+        I help SaaS companies transform Help Centers into strategic self-service platforms through
+        Knowledge Operations, information architecture, search optimization, analytics, governance,
+        and AI-ready documentation.
+      </p>
+
       <div class="contact-row">
         <a class="contact-chip" href="mailto:mehdia.kops@gmail.com">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
           mehdia.kops@gmail.com
         </a>
-        <a class="contact-chip" href="https://www.linkedin.com/in/mehdia-riaz" target="_blank" rel="noopener">
+
+        <a class="contact-chip" href="https://www.linkedin.com/in/mehdia-riaz" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           linkedin.com/in/mehdia-riaz
         </a>
+
         <span class="contact-chip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           Abbottabad, Pakistan · Remote
         </span>
       </div>
     </div>
-    <div class="hero-stats">
+
+    <div class="hero-stats" aria-label="Career highlights">
       <div class="stat">
-        <div class="stat-num">4+</div>
-        <div class="stat-lbl">Years HC Experience</div>
+        <div class="stat-num">6<span>+</span></div>
+        <div class="stat-lbl">Years of experience</div>
       </div>
       <div class="stat">
-        <div class="stat-num">2,000+</div>
-        <div class="stat-lbl">Articles SEO Optimized</div>
+        <div class="stat-num">2,000<span>+</span></div>
+        <div class="stat-lbl">Knowledge assets optimized</div>
       </div>
       <div class="stat">
-        <div class="stat-num">700+</div>
-        <div class="stat-lbl">Rebranded in 4 Months</div>
+        <div class="stat-num">700<span>+</span></div>
+        <div class="stat-lbl">Articles transformed in 4 months</div>
       </div>
       <div class="stat">
-        <div class="stat-num">KCS v6</div>
-        <div class="stat-lbl">Certified</div>
+        <div class="stat-num">KCS <span>v6</span></div>
+        <div class="stat-lbl">Certified practitioner</div>
       </div>
     </div>
-  </div>
+  </header>
 
-  <!-- ── MAIN GRID ── -->
   <div class="main-grid">
 
-    <!-- LEFT COLUMN -->
-    <div class="main-col">
+    <section class="main-col">
 
-      <!-- Summary -->
-      <div class="card">
+      <article class="card">
         <div class="section-label">Professional Summary</div>
-        <p class="summary-text">Senior content strategist with 4+ years specializing in knowledge management and help center optimization for B2B SaaS. KCS v6 certified. I turn documentation systems into measurable business levers — reducing support load, improving self-service deflection, and strengthening customer experience through the intersection of content, SEO, UX, and behavioral data. Equally comfortable presenting metrics to leadership, training writing teams, and building lightweight internal tooling when off-the-shelf platforms fall short.</p>
-      </div>
+        <p class="summary-text">
+          <strong>Knowledge Operations Strategist with 6+ years of experience</strong> helping B2B SaaS
+          organizations build scalable self-service ecosystems. I combine Help Center strategy,
+          information architecture, content governance, knowledge analytics, SEO, UX, experimentation,
+          and technical fluency to turn documentation into a measurable business system.
+        </p>
+        <p class="summary-text" style="margin-top:14px;">
+          My experience includes enterprise knowledge transformations, CMS migrations, large-scale SEO
+          programs, executive reporting, writer enablement, customer journey analysis, and collaboration
+          with Support, Product, Engineering, Design, and Marketing.
+        </p>
+        <div class="highlight-box">
+          Core focus: improving customer findability, reducing support friction, strengthening governance,
+          and preparing knowledge systems for AI-assisted support.
+        </div>
+      </article>
 
-      <!-- Experience -->
-      <div class="card">
+      <article class="card">
         <div class="section-label">Professional Experience</div>
 
-        <!-- Role 1 -->
-        <div class="role">
+        <section class="role">
           <div class="role-header">
-            <div class="role-title">Senior Content Strategist</div>
+            <h2 class="role-title">Senior Content Strategist</h2>
             <div class="role-date">May 2024 – Present</div>
           </div>
-          <div class="role-company">Motive &nbsp;|&nbsp; B2B SaaS (Fleet & Operations Platform) &nbsp;|&nbsp; Remote</div>
-          <div class="role-intro">Lead help center content strategy and self-service experience for a global B2B SaaS user base, partnering with Support, Product, Design, and Marketing to align documentation with business outcomes.</div>
+          <div class="role-company">Motive · B2B SaaS Fleet & Operations Platform · Remote</div>
+          <div class="role-intro">
+            Lead the strategy and evolution of Motive's global Help Center and self-service ecosystem,
+            aligning knowledge initiatives with customer experience and measurable business outcomes.
+          </div>
           <ul class="role-bullets">
-            <li>Present SEO, content, and UX metrics to leadership on monthly and quarterly cadences, translating documentation performance into business impact.</li>
-            <li>Architect interactive Help Center elements (banners, surveys, tooltips) to guide users, collect feedback, and drive engagement.</li>
-            <li>Drive cross-functional Help Center UX and IA improvements with Product, Engineering, and Design — focused on navigation, accessibility, and content pathways.</li>
-            <li>Run A/B tests and analyze user journeys, exit rates, and search behavior to refine content presentation and reduce friction.</li>
-            <li>Conduct ongoing content audits and competitor gap analysis, surfacing underperforming content and prioritizing high-impact updates.</li>
-            <li>Train and coach writers on SEO best practices and KCS-aligned documentation standards.</li>
-            <li>Build lightweight internal tools (HTML/CSS/JS) to extend platform capabilities where off-the-shelf tooling falls short.</li>
+            <li>Own Help Center strategy across content, information architecture, search, UX, governance, and continuous optimization.</li>
+            <li>Present SEO, content, and user-experience metrics to leadership on monthly and quarterly cadences, translating documentation performance into business impact.</li>
+            <li>Architect interactive Help Center elements including banners, surveys, and tooltips to guide users, collect feedback, and improve engagement.</li>
+            <li>Drive cross-functional Help Center UX and IA improvements with Product, Engineering, Design, Support, and Marketing.</li>
+            <li>Run A/B tests and analyze customer journeys, exits, search behavior, CTR, and feedback signals to reduce friction and improve self-service pathways.</li>
+            <li>Conduct ongoing knowledge audits and competitor gap analysis, identifying underperforming, missing, outdated, and redundant content.</li>
+            <li>Develop repeatable audit and prioritization approaches to focus teams on high-impact knowledge improvements.</li>
+            <li>Train and coach writers on SEO, KCS-aligned documentation standards, quality, and scalable content operations.</li>
+            <li>Partner with Engineering to build lightweight internal tools using HTML, CSS, and JavaScript where off-the-shelf platforms fall short.</li>
           </ul>
-        </div>
+        </section>
 
-        <!-- Role 2 -->
-        <div class="role">
+        <section class="role">
           <div class="role-header">
-            <div class="role-title">Technical Writer & SEO Lead</div>
+            <h2 class="role-title">Technical Writer & SEO Lead</h2>
             <div class="role-date">April 2022 – May 2024</div>
           </div>
-          <div class="role-company">Motive &nbsp;|&nbsp; Remote <span class="promoted">↑ Promoted Internally</span></div>
+          <div class="role-company">
+            Motive · Remote
+            <span class="promoted">Promoted internally</span>
+          </div>
+          <div class="role-intro">
+            Played a key role in scaling Motive's Knowledge Operations during rapid product growth,
+            leading initiatives across documentation, SEO, migration, governance, and reporting.
+          </div>
           <ul class="role-bullets">
-            <li>Rebranded 700+ knowledge base articles in under 4 months during a major product rebrand — maintaining publishing velocity throughout.</li>
-            <li>Led SEO revamp of 2,000+ knowledge base articles, introducing reusable SEO-friendly templates adopted across the content team.</li>
-            <li>Migrated the full knowledge base to a new CMS with minimal organic traffic loss, partnering with Engineering on URL mapping and content QA.</li>
-            <li>Owned documentation for new product launches end-to-end — user manuals, how-tos, and release notes delivered on launch day.</li>
-            <li>Trained new writers on documentation standards, KCS principles, and SEO workflows; reviewed work to ensure consistent quality.</li>
-            <li>Built bi-weekly and monthly reporting workflows from CMS and Help Center data, surfacing actionable insights for content teams.</li>
-            <li>Partnered with Marketing SEO to align knowledge base and main-domain SEO strategy.</li>
+            <li>Rebranded 700+ knowledge base articles in under four months during a major product transformation while maintaining publishing velocity.</li>
+            <li>Led the SEO revamp of 2,000+ knowledge base articles and introduced reusable SEO-friendly templates adopted across the content team.</li>
+            <li>Migrated the full knowledge base to a new CMS with minimal organic traffic loss, partnering with Engineering on URL mapping, redirects, QA, and launch readiness.</li>
+            <li>Owned documentation for new product launches end-to-end, delivering user manuals, how-to guides, and release notes on launch day.</li>
+            <li>Built bi-weekly and monthly reporting workflows from CMS and Help Center data, surfacing actionable content gaps and performance insights.</li>
+            <li>Trained and onboarded writers on documentation standards, KCS principles, SEO workflows, editorial quality, and voice consistency.</li>
+            <li>Partnered with Marketing SEO to align the knowledge base and main-domain strategy, and with Social and Video teams to extend Help Center reach.</li>
           </ul>
-        </div>
+        </section>
 
-        <!-- Role 3 -->
-        <div class="role">
+        <section class="role">
           <div class="role-header">
-            <div class="role-title">Technical Content Writer & Strategist</div>
+            <h2 class="role-title">Independent Knowledge Operations & Technical Documentation Consultant</h2>
             <div class="role-date">August 2019 – Present</div>
           </div>
-          <div class="role-company">Freelance · Self-Employed &nbsp;|&nbsp; Remote</div>
+          <div class="role-company">Freelance · Self-Employed · Remote</div>
           <ul class="role-bullets">
-            <li>Author technical content for SaaS, cybersecurity, AI/ML, and developer-tools clients — API docs, user manuals, white papers, case studies, and how-to guides.</li>
-            <li>Produce SEO-optimized long-form content and brand storytelling assets aligned with client positioning and search intent.</li>
-            <li>Built and led small editorial teams (writers + editors) on larger engagements to scale delivery without sacrificing quality.</li>
+            <li>Deliver technical and knowledge content for SaaS, cybersecurity, AI/ML, and developer-tool clients, including API documentation, user manuals, white papers, business plans, case studies, and how-to guides.</li>
+            <li>Support clients with documentation strategy, technical communication, information structure, SEO, and brand positioning.</li>
+            <li>Produce SEO-optimized long-form content and customer-facing assets aligned with search intent and business objectives.</li>
+            <li>Build and lead small editorial teams of writers and editors for larger engagements, scaling delivery without compromising quality.</li>
+            <li>Create supporting visual assets in Canva and Figma where project needs require them.</li>
           </ul>
-        </div>
+        </section>
 
-        <!-- Role 4 -->
-        <div class="role">
+        <section class="role">
           <div class="role-header">
-            <div class="role-title">SEO Web Content Writer</div>
+            <h2 class="role-title">SEO Web Content Writer</h2>
             <div class="role-date">April 2021 – March 2022</div>
           </div>
-          <div class="role-company">Innovata Technologies &nbsp;|&nbsp; Islamabad, Pakistan</div>
+          <div class="role-company">Innovata Technologies · Islamabad, Pakistan</div>
           <ul class="role-bullets">
-            <li>Authored web content for Home, Services, and Solutions pages in close collaboration with Product and Design.</li>
-            <li>Developed brand storytelling content to establish credibility and customer trust at the top of the funnel.</li>
+            <li>Authored customer-focused content for Home, Services, and Solutions pages in collaboration with Product and Design teams.</li>
+            <li>Contributed to customer journeys, information structure, brand messaging, and conversion-focused website experiences.</li>
+            <li>Developed brand storytelling content designed to build credibility and customer trust at the top of the funnel.</li>
           </ul>
-        </div>
+        </section>
 
-        <!-- Role 5 -->
-        <div class="role">
+        <section class="role">
           <div class="role-header">
-            <div class="role-title">SEO Web Content Writer</div>
-            <div class="role-date">Sep 2021 – Jan 2022</div>
+            <h2 class="role-title">SEO Web Content Writer</h2>
+            <div class="role-date">September 2021 – January 2022</div>
           </div>
-          <div class="role-company">JovialSoft Technologies &nbsp;|&nbsp; Remote &nbsp;|&nbsp; Contract</div>
+          <div class="role-company">JovialSoft Technologies · Contract · Remote</div>
           <ul class="role-bullets">
-            <li>Performed keyword research and authored SEO-driven web content focused on SERP ranking improvements.</li>
+            <li>Performed keyword research and authored SEO-driven content focused on improving organic discoverability and SERP performance.</li>
             <li>Produced white papers and internal product documentation aligned with brand and technical standards.</li>
           </ul>
-        </div>
+        </section>
 
-      </div><!-- /card -->
-    </div><!-- /main-col -->
+      </article>
+    </section>
 
-    <!-- RIGHT SIDEBAR -->
-    <div class="sidebar">
+    <aside class="sidebar">
 
-      <!-- Core Expertise -->
-      <div class="card">
+      <article class="card">
         <div class="section-label">Core Expertise</div>
         <div class="expertise-grid">
-          <div class="expertise-item">Knowledge Management & Self-Service Strategy</div>
-          <div class="expertise-item">Help Center Optimization & IA</div>
-          <div class="expertise-item">Technical Writing & Documentation Systems</div>
-          <div class="expertise-item">SEO Strategy & Content Performance</div>
-          <div class="expertise-item">Cross-Functional Leadership</div>
-          <div class="expertise-item">Analytics, A/B Testing & UX Research</div>
+          <div class="expertise-item">Knowledge Operations</div>
+          <div class="expertise-item">Help Center Strategy</div>
+          <div class="expertise-item">Self-Service Optimization</div>
+          <div class="expertise-item">Knowledge Management</div>
+          <div class="expertise-item">Information Architecture</div>
+          <div class="expertise-item">Search & Findability</div>
+          <div class="expertise-item">Content Governance</div>
+          <div class="expertise-item">Knowledge Analytics</div>
+          <div class="expertise-item">AI-Ready Documentation</div>
+          <div class="expertise-item">Technical Documentation Systems</div>
+          <div class="expertise-item">SEO & Content Performance</div>
+          <div class="expertise-item">A/B Testing & UX Research</div>
           <div class="expertise-item">Writer Coaching & Editorial Governance</div>
+          <div class="expertise-item">Cross-Functional Leadership</div>
         </div>
-      </div>
+      </article>
 
-      <!-- Tools -->
-      <div class="card">
+      <article class="card">
         <div class="section-label">Tools & Platforms</div>
 
         <div class="tool-group">
           <div class="tool-group-name">Knowledge & Content</div>
           <div class="tool-tags">
-            <span class="tool-tag">Zendesk</span>
+            <span class="tool-tag">Zendesk Guide</span>
             <span class="tool-tag">WordPress</span>
             <span class="tool-tag">Salesforce</span>
             <span class="tool-tag">Confluence</span>
@@ -589,11 +841,11 @@
         <div class="tool-group">
           <div class="tool-group-name">Analytics & SEO</div>
           <div class="tool-tags">
+            <span class="tool-tag">Google Analytics</span>
+            <span class="tool-tag">Search Console</span>
             <span class="tool-tag">SEMrush</span>
             <span class="tool-tag">Surfer SEO</span>
             <span class="tool-tag">Yoast SEO</span>
-            <span class="tool-tag">Google Analytics</span>
-            <span class="tool-tag">Search Console</span>
             <span class="tool-tag">PageSpeed Insights</span>
             <span class="tool-tag">DevTools</span>
           </div>
@@ -634,48 +886,56 @@
             <span class="tool-tag">JavaScript</span>
           </div>
         </div>
-      </div>
+      </article>
 
-      <!-- Certifications -->
-      <div class="card">
+      <article class="card">
         <div class="section-label">Certifications</div>
+
         <div class="cert-item">
           <div class="cert-name">KCS v6 Fundamentals</div>
           <div class="cert-issuer">The KCS Academy</div>
         </div>
+
         <div class="cert-item">
           <div class="cert-name">SEO Foundations · Technical SEO · Keyword Strategy</div>
           <div class="cert-issuer">LinkedIn Learning</div>
         </div>
+
         <div class="cert-item">
           <div class="cert-name">Content Marketing Foundations</div>
           <div class="cert-issuer">LinkedIn Learning</div>
         </div>
+
         <div class="cert-item">
           <div class="cert-name">HTML · CSS · JavaScript Essentials</div>
           <div class="cert-issuer">LinkedIn Learning</div>
         </div>
+
         <div class="cert-item">
           <div class="cert-name">Managing Experts · Communicating with Confidence</div>
           <div class="cert-issuer">LinkedIn Learning</div>
         </div>
-      </div>
+      </article>
 
-      <!-- Education -->
-      <div class="card">
+      <article class="card">
         <div class="section-label">Education</div>
-        <div class="edu-degree">Master's in English Literature & Linguistics</div>
-        <div class="edu-school">National University of Modern Languages (NUML)<br>Islamabad, Pakistan &nbsp;·&nbsp; 2018 – 2020</div>
-      </div>
+        <div class="edu-item">
+          <div class="edu-degree">Master's in English Literature & Linguistics</div>
+          <div class="edu-school">National University of Modern Languages (NUML)<br>Islamabad, Pakistan · 2018–2020</div>
+        </div>
+      </article>
 
-    </div><!-- /sidebar -->
-  </div><!-- /main-grid -->
-</div><!-- /page -->
+    </aside>
+  </div>
+</main>
 
-<!-- Print button -->
-<button class="print-btn" onclick="window.print()">
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-  Print / Save PDF
+<button class="print-btn" onclick="window.print()" aria-label="Print or save as PDF">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M6 9V2h12v7"/>
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+    <rect x="6" y="14" width="12" height="8"/>
+  </svg>
+  Save PDF
 </button>
 
 </body>
